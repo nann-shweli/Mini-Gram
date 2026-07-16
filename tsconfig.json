@@ -8,14 +8,8 @@
 		"jsx": "react-native",
 		"noEmit": true,
 		"strict": true,
-		"baseUrl": "./src",
-		"paths": {
-			"@/*": ["*"],
-			"@/assets/*": ["./assets/*"],
-			"@/components/*": ["./components/*"],
-		},
 		"typeRoots": ["./node_modules/@types", "./src/types"]
 	},
 	"include": ["src/**/*", "**/*.ts", "**/*.tsx"],
-	"exclude": ["**/node_modules", "**/Pods"]
+	"exclude": ["api", "**/node_modules", "**/Pods"]
 }

@@ -1,0 +1,10 @@
+{
+	"version": 3,
+	"file": "social.module.js",
+	"sourceRoot": "",
+	"sources": [
+		"../../../src/modules/social/social.module.ts"
+	],
+	"names": [],
+	"mappings": ";;;;;;;;;AAAA,2CAAwC;AACxC,2DAAuD;AACvD,qDAAiD;AAC+B,IAAM,YAAY,GAAlB,MAAM,YAAY;CAAG,CAAA;AAAf,oCAAY;uBAAZ,YAAY;IAAjG,IAAA,eAAM,EAAC,EAAE,WAAW,EAAE,CAAC,oCAAgB,CAAC,EAAE,SAAS,EAAE,CAAC,8BAAa,CAAC,EAAE,CAAC;GAAc,YAAY,CAAG"
+}

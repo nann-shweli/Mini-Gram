@@ -1,0 +1,40 @@
+{
+	/* Editor Configuration */
+	"editor.autoClosingQuotes": "never",
+	"editor.tabSize": 2,
+	"editor.detectIndentation": false,
+	"editor.insertSpaces": false,
+	"editor.wordWrap": "on",
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.renderWhitespace": "all",
+
+	/* ESLint & Auto-Fix */
+	"eslint.format.enable": false,
+	"editor.codeActionsOnSave": {
+		"source.fixAll.eslint": "explicit"
+	},
+	"eslint.validate": [
+		"javascript",
+		"javascriptreact",
+		"typescript",
+		"typescriptreact"
+	],
+	"eslint.workingDirectories": [{ "mode": "auto" }],
+
+	/* Language Specific Formatters */
+	"[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+	"[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+	"[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+	"[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+	"[json]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 2,
+		"editor.formatOnSave": true
+	},
+
+	/* Java & Others */
+	"java.configuration.updateBuildConfiguration": "disabled",
+	"java.compile.nullAnalysis.mode": "automatic",
+	"C_Cpp.errorSquiggles": "disabled"
+}

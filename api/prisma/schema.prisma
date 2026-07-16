@@ -1,0 +1,38 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+
+enum MediaType { IMAGE VIDEO }
+enum NotificationType { LIKE COMMENT FOLLOW MESSAGE }
+enum ConversationType { DIRECT GROUP }
+
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  username String @unique
+  passwordHash String
+  isActive Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  profile Profile?
+  posts Post[]
+  comments Comment[]
+  likes Like[]
+  following Follow[] @relation("follower")
+  followers Follow[] @relation("following")
+  notifications Notification[] @relation("recipient")
+  notificationActors Notification[] @relation("actor")
+  memberships ConversationMember[]
+  messages Message[]
+  sessions Session[]
+}
+model Profile { id String @id @default(cuid()) userId String @unique displayName String? bio String? avatarKey String? website String? user User @relation(fields: [userId], references: [id], onDelete: Cascade) }
+model Session { id String @id @default(cuid()) userId String tokenHash String expiresAt DateTime createdAt DateTime @default(now()) user User @relation(fields: [userId], references: [id], onDelete: Cascade) @@index([userId]) }
+model Post { id String @id @default(cuid()) authorId String caption String @db.VarChar(2200) isArchived Boolean @default(false) deletedAt DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt author User @relation(fields: [authorId], references: [id], onDelete: Cascade) media PostMedia[] comments Comment[] likes Like[] @@index([authorId, createdAt(sort: Desc)]) @@index([createdAt(sort: Desc)]) }
+model PostMedia { id String @id @default(cuid()) postId String storageKey String @unique type MediaType width Int? height Int? durationMs Int? sortOrder Int post Post @relation(fields: [postId], references: [id], onDelete: Cascade) @@unique([postId, sortOrder]) }
+model Comment { id String @id @default(cuid()) postId String authorId String parentId String? body String @db.VarChar(1000) deletedAt DateTime? createdAt DateTime @default(now()) post Post @relation(fields: [postId], references: [id], onDelete: Cascade) author User @relation(fields: [authorId], references: [id], onDelete: Cascade) parent Comment? @relation("CommentReplies", fields: [parentId], references: [id]) replies Comment[] @relation("CommentReplies") @@index([postId, createdAt(sort: Desc)]) }
+model Like { userId String postId String createdAt DateTime @default(now()) user User @relation(fields: [userId], references: [id], onDelete: Cascade) post Post @relation(fields: [postId], references: [id], onDelete: Cascade) @@id([userId, postId]) @@index([postId]) }
+model Follow { followerId String followingId String createdAt DateTime @default(now()) follower User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade) following User @relation("following", fields: [followingId], references: [id], onDelete: Cascade) @@id([followerId, followingId]) @@index([followingId]) }
+model Notification { id String @id @default(cuid()) recipientId String actorId String type NotificationType postId String? commentId String? readAt DateTime? createdAt DateTime @default(now()) recipient User @relation("recipient", fields: [recipientId], references: [id], onDelete: Cascade) actor User @relation("actor", fields: [actorId], references: [id], onDelete: Cascade) @@index([recipientId, createdAt(sort: Desc)]) }
+model Conversation { id String @id @default(cuid()) type ConversationType @default(DIRECT) createdAt DateTime @default(now()) updatedAt DateTime @updatedAt members ConversationMember[] messages Message[] }
+model ConversationMember { conversationId String userId String lastReadAt DateTime? conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade) user User @relation(fields: [userId], references: [id], onDelete: Cascade) @@id([conversationId, userId]) @@index([userId]) }
+model Message { id String @id @default(cuid()) conversationId String senderId String body String? mediaKey String? createdAt DateTime @default(now()) deletedAt DateTime? conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade) sender User @relation(fields: [senderId], references: [id], onDelete: Cascade) @@index([conversationId, createdAt(sort: Desc)]) }
